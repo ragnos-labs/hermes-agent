@@ -389,6 +389,8 @@ def _lazy_deps_by_feature():
 # must therefore carry the same pin as the pyproject extra.
 _REQUIRED_SECURITY_PINS = {
     "brotlicffi": {"platform.discord"},
+    "filelock": {"stt.faster_whisper"},
+    "oauthlib": {"skill.google_workspace"},
     "pillow": {"tool.vision"},
     # Every lazy messaging feature whose SDK pulls aiohttp transitively must
     # carry the patched floor directly: discord.py (aiohttp<4), slack-bolt,
