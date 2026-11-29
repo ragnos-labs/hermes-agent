@@ -160,6 +160,23 @@ class TestTakeCheckpoint:
         assert mgr.ensure_checkpoint("/", "root") is False
         assert mgr.ensure_checkpoint(str(Path.home()), "home") is False
 
+    def test_symlinked_home_is_never_checkpointed(self, mgr, tmp_path, work_dir, monkeypatch):
+        real_home = tmp_path / "real-home"
+        real_home.mkdir()
+        linked_home = tmp_path / "linked-home"
+        try:
+            linked_home.symlink_to(real_home, target_is_directory=True)
+        except OSError as exc:
+            pytest.skip(f"directory symlinks unavailable: {exc}")
+        monkeypatch.setattr(Path, "home", classmethod(lambda cls: linked_home))
+
+        with patch.object(mgr, "_take", return_value=True) as take:
+            assert mgr.ensure_checkpoint(str(linked_home), "linked home") is False
+            assert mgr.ensure_checkpoint(str(real_home), "resolved home") is False
+            take.assert_not_called()
+            assert mgr.ensure_checkpoint(str(work_dir), "project") is True
+            take.assert_called_once_with(str(work_dir.resolve()), "project")
+
     def test_new_turn_resets_dedup_but_needs_changes(self, mgr, work_dir):
         assert mgr.ensure_checkpoint(str(work_dir), "turn 1") is True
         mgr.new_turn()
