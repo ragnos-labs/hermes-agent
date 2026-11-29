@@ -139,16 +139,21 @@ class TestDrainWaitsForApiWork:
 
             return original_create_task(delayed())
 
+        class ApiAsyncio:
+            create_task = staticmethod(delayed_create_task)
+
+            def __getattr__(self, name):
+                return getattr(asyncio, name)
+
         mock_agent = MagicMock()
         mock_agent.run_conversation.return_value = {"final_response": "done"}
         mock_agent.session_prompt_tokens = 0
         mock_agent.session_completion_tokens = 0
         mock_agent.session_total_tokens = 0
 
-        with patch(
-            "gateway.platforms.api_server.asyncio.create_task",
-            side_effect=delayed_create_task,
-        ), patch.object(api, "_create_agent", return_value=mock_agent):
+        with patch("gateway.platforms.api_server_runs.asyncio", ApiAsyncio()), patch.object(
+            api, "_create_agent", return_value=mock_agent
+        ):
             async with TestClient(TestServer(app)) as client:
                 response = await client.post("/v1/runs", json={"input": "hello"})
                 assert response.status == 202
