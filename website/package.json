@@ -43,6 +43,7 @@
     "js-yaml": "4.3.2",
     "dompurify": "3.5.0",
     "qs": "6.17.1",
+    "tinypool": "2.2.0",
     "mermaid": "11.16.1",
     "image-size": "npm:@nous-research/image-size@2.0.3",
     "tar": "7.5.22"
