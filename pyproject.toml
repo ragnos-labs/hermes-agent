@@ -212,6 +212,7 @@ tts-premium = ["elevenlabs==1.59.0"]
 voice = [
   # Local STT pulls in wheel-only transitive deps (ctranslate2, onnxruntime).
   "faster-whisper==1.2.1",
+  "filelock==4.2.10",
   "sounddevice==0.5.5",
   "numpy==2.4.3",
 ]
@@ -290,12 +291,12 @@ acp = ["agent-client-protocol==0.9.0"]
 # tools/lazy_deps.py (stt.mistral / tts.mistral) at first use — deliberately
 # NOT re-added to [all] so a future quarantined release can't break fresh
 # installs (see [all] policy comment below).
-mistral = ["mistralai==2.4.8"]
+mistral = ["mistralai==2.10.1"]
 # OTLP gateway monitoring export (optional). Provides the OpenTelemetry SDK +
 # OTLP/HTTP exporter for monitoring.gateway_health_export. Lazy-installed via
 # tools/lazy_deps.py on first use; never a core dependency and deliberately
 # NOT in [all].
-otlp = ["opentelemetry-sdk==1.39.1", "opentelemetry-exporter-otlp-proto-http==1.39.1"]
+otlp = ["opentelemetry-sdk==1.45.2", "opentelemetry-exporter-otlp-proto-http==1.45.2"]
 bedrock = ["boto3==1.42.89"]
 vertex = ["google-auth==2.55.1"]
 azure-identity = ["azure-identity==1.25.3"]
@@ -329,6 +330,7 @@ google = [
   "google-api-python-client==2.194.0",
   "google-auth==2.55.1",
   "google-auth-oauthlib==1.3.1",
+  "oauthlib==4.0.1",
   "google-auth-httplib2==0.3.1",
   # The Google SDKs permit older vulnerable transitives, so unlocked installs
   # must carry the same fixed floors as uv.lock and the runtime installers:
@@ -481,6 +483,7 @@ discord-py = false
 edge-tts = false
 elevenlabs = false
 exa-py = false
+filelock = false
 fal-client = false
 fastapi = false
 faster-whisper = false
@@ -511,6 +514,7 @@ mistralai = false
 modal = false
 nemo-relay = false
 numpy = false
+oauthlib = false
 onnxruntime = false
 openai = false
 opentelemetry-exporter-otlp-proto-http = false
