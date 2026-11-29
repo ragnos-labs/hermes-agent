@@ -24,6 +24,12 @@ yarn build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+The npm lock temporarily overrides Docusaurus 3's `tinypool` dependency to
+2.2.0 for security fixes. Docusaurus 3 declares support for 1.x; this override
+is outside that range. Both the default build and a two-worker SSG build were
+checked. Remove the override when an upstream release supports a fixed version.
+The upstream v3 backport remains unmerged: [Docusaurus PR 12758](https://github.com/meta/docusaurus/pull/12758).
+
 ## Deployment
 
 Using SSH:
